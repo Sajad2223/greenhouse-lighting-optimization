@@ -1,0 +1,85 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram id="greenhouse-arch" name="Greenhouse Architecture">
+    <mxGraphModel dx="1476" dy="1714" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cloud" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;strokeWidth=1.5;" value="Cloud MQTT" vertex="1">
+          <mxGeometry height="60" width="240" x="290" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sensornode" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=16;strokeWidth=1.5;" value="ESP32 Sensor Node" vertex="1">
+          <mxGeometry height="70" width="240" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="rpi" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;strokeWidth=1.5;" value="Raspberry Pi:&lt;br&gt;1. Local MQTT server&lt;br&gt;2. Optimizer" vertex="1">
+          <mxGeometry height="90" width="240" x="290" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ledctrl" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=16;strokeWidth=1.5;" value="ESP32 LED Controller" vertex="1">
+          <mxGeometry height="70" width="240" x="560" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ppfd" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;strokeWidth=1.5;" value="PPFD Sensor&lt;br&gt;&lt;span style=&quot;font-family: monospace; font-size: 14px;&quot;&gt;Apogee: SQ-500-SS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="leddriver" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;strokeWidth=1.5;" value="LED Driver&lt;br&gt;&lt;span style=&quot;font-family: monospace; font-size: 14px;&quot;&gt;Fluence: FLU600-SMT-54&lt;/span&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="560" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="cam" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=16;strokeWidth=1.5;" value="ESP32 Cam" vertex="1">
+          <mxGeometry height="70" width="240" x="290" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ppfd" edge="1" parent="1" source="ppfd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="sensornode" value="Analog&lt;br&gt;voltage">
+          <mxGeometry relative="1" y="-30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sn_rpi" edge="1" parent="1" source="sensornode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rpi" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rpi_led" edge="1" parent="1" source="rpi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ledctrl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_led_drv" edge="1" parent="1" source="ledctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="leddriver" value="PWM&lt;br&gt;output">
+          <mxGeometry relative="1" y="30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rpi_cloud" edge="1" parent="1" source="rpi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=1.5;fontSize=11;align=left;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cloud" value="Raspberry Pi&lt;br&gt;publishes local&lt;br&gt;broker IP to cloud">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cloud_sn" edge="1" parent="1" source="cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=1.5;fontSize=11;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sensornode" value="ESP32 reads&lt;br&gt;local broker IP">
+          <mxGeometry relative="1" x="-0.45" as="geometry">
+            <mxPoint y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cloud_led" edge="1" parent="1" source="cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=1.5;fontSize=11;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ledctrl" value="ESP32 reads&lt;br&gt;local broker IP">
+          <mxGeometry relative="1" x="-0.45" as="geometry">
+            <mxPoint y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cloud_cam" edge="1" parent="1" source="cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=1.5;fontSize=11;exitX=0.529;exitY=-0.043;exitDx=0;exitDy=0;exitPerimeter=0;" value="ESP32 Cam reads&lt;br&gt;local broker IP">
+          <mxGeometry relative="1" x="0.7495" y="-25" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="417" y="-10" />
+              <mxPoint x="830" y="-10" />
+              <mxPoint x="830" y="445" />
+              <mxPoint x="410" y="445" />
+            </Array>
+            <mxPoint x="457.9999999999998" as="sourcePoint" />
+            <mxPoint x="410" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rpi_cam" edge="1" parent="1" source="rpi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontSize=11;align=right;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="cam" value="Capture request&lt;br&gt;(MQTT command)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cam_rpi" edge="1" parent="1" source="cam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;fontSize=11;align=left;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=1;entryDx=0;entryDy=0;" target="rpi" value="JPEG image&lt;br&gt;(MQTT payload)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

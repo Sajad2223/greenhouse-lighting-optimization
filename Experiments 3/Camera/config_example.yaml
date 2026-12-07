@@ -1,0 +1,111 @@
+# Example configuration for estimate_leaf_area.py.
+#
+# Edit this file before final analysis. The example ROIs are placeholders:
+# use debug images to measure real pot positions for each camera.
+
+pot_diameter_inches: 4.0
+
+# Coordinate options:
+# - pixels: ROI values are [x, y, width, height] in image pixels.
+# - fraction: ROI values are fractions of image width/height, useful when
+#   selected images have consistent framing but different resolutions.
+coordinate_units: pixels
+
+# If pot_diameter_pixels is missing, the script estimates it from the shorter
+# ROI side divided by this multiplier. For final results, set explicit
+# pot_diameter_pixels per camera or per pot whenever possible.
+roi_diameter_multiplier: 1.0
+
+segmentation:
+  # Broad lettuce-green thresholds in HSV. Tune these if masks miss leaves
+  # under your greenhouse lighting or include too much background.
+  hsv_green_lower: [25, 35, 30]
+  hsv_green_upper: [95, 255, 255]
+
+  # Excess Green Index: 2*G - R - B. Increase to reject background, decrease
+  # to capture pale leaves.
+  excess_green_threshold: 20.0
+
+  # "or" is more inclusive; "and" is stricter.
+  combine_hsv_and_exg: or
+
+  morph_kernel_size: 5
+  morph_open_iterations: 1
+  morph_close_iterations: 2
+  min_leaf_contour_area_pixels: 50
+  max_leaf_contour_area_fraction: 0.90
+
+reliability:
+  min_blur_laplacian_variance: 40.0
+  min_leaf_area_fraction_roi: 0.001
+  max_leaf_area_fraction_roi: 0.85
+  min_segmentation_confidence: 0.25
+
+  # Outlier filter compares reliable measurements with nearby days for the
+  # same camera/pot. It only flags strong outliers when enough neighbors exist.
+  enable_outlier_filter: true
+  outlier_window_days: 5
+  outlier_min_neighbors: 3
+  outlier_mad_threshold: 5.0
+  outlier_min_absolute_sq_in: 2.0
+  outlier_min_relative_change: 0.60
+
+auto_detection:
+  # Used only for cameras with no configured pots. The default detects circular
+  # pot rims first, then falls back to green connected components if needed.
+  # Auto-detected rows are marked unreliable so they do not enter cultivar
+  # summaries until manual ROIs/cultivars are configured.
+  enabled: true
+  method: hough_circles
+  max_auto_pots: 36
+  pot_roi_padding_pixels: 8
+  min_center_distance_pixels:
+  min_pot_radius_pixels:
+  max_pot_radius_pixels:
+  hough_dp: 1.2
+  hough_param1: 100
+  hough_param2: 45
+
+  # Green-component fallback settings.
+  padding_pixels: 20
+  min_contour_area_pixels: 500
+
+cameras: {}
+
+# Copy entries from this template into `cameras:` after measuring real ROIs in
+# the debug images. Keep mapping_verified false until the ROIs and scale are
+# checked; set it to true only when final measurements should be trusted.
+camera_mapping_template:
+  camera_01:
+    coordinate_units: pixels
+    mapping_verified: false
+    # If all pots in a camera have the same apparent pot diameter, set it once
+    # here. Override per pot only when needed.
+    pot_diameter_pixels: 72
+    pots:
+      - pot_id: C01_P01
+        cultivar: Hydrolique
+        roi: [10, 40, 90, 90]
+      - pot_id: C01_P02
+        cultivar: Rabello
+        roi: [105, 40, 90, 90]
+      - pot_id: C01_P03
+        cultivar: Sungari
+        roi: [200, 40, 90, 90]
+
+  camera_02:
+    # Fractional ROIs are easier to reuse when images have consistent framing
+    # but different resolutions. These values are examples only.
+    coordinate_units: fraction
+    mapping_verified: false
+    pot_diameter_pixels: 72
+    pots:
+      - pot_id: C02_P01
+        cultivar: Rabello
+        roi: [0.02, 0.08, 0.14, 0.18]
+      - pot_id: C02_P02
+        cultivar: Sungari
+        roi: [0.17, 0.08, 0.14, 0.18]
+      - pot_id: C02_P03
+        cultivar: Hydrolique
+        roi: [0.32, 0.08, 0.14, 0.18]

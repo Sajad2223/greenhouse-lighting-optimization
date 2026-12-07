@@ -1,0 +1,55 @@
+# Generated output and local working files
+tmp/
+work/
+results/
+results_*/
+outputs*/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+.DS_Store
+.vscode/
+.idea/
+.claude/
+.pio/
+.build/
+build/
+dist/
+*.egg-info/
+*.log
+*.aux
+*.fdb_latexmk
+*.fls
+*.mat
+*.npz
+*.pkl
+# Local credentials and provisioned firmware
+.env
+.env.*
+!.env.example
+**/secrets.h
+**/secrets.json
+private/
+**/private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.bin
+*.elf
+*.hex
+*.uf2
+# Raw captures and measurement outputs
+captures/
+data/
+*.mp4
+*.mov
+
+# Local working notes
+PROJECT_STATE.md
